@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isco-5162
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.companionvaletpractice.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isco-5162")
+  (:iri-base "https://itonami.cloud/ns/companion-valet-practice#")
+
+  (class :companion-valet-practice/ValetServiceEngagement
+    (:extends [:kotoba/Resource])
+    (:implements [:companion-valet-practice/DomainGovernedArtifact])
+    (:primary-key :companion-valet-practice/engagementId)
+    (:required [:companion-valet-practice/engagementId :companion-valet-practice/householdName :companion-valet-practice/serviceScope :companion-valet-practice/startTimestamp :companion-valet-practice/endTimestamp :companion-valet-practice/isActive])
+    (:invariant "Actions classified as high or safety-critical must never be executed without a human sign-off recorded in a GovernorGateDecision.")
+    (:meaning "Safety governance invariant"))
+
+  (class :companion-valet-practice/MobilitySupportRobot
+    (:extends [:kotoba/Resource])
+    (:implements [:companion-valet-practice/DomainGovernedArtifact])
+    (:primary-key :companion-valet-practice/robotId)
+    (:required [:companion-valet-practice/robotId :companion-valet-practice/modelDesignation :companion-valet-practice/batteryLevel :companion-valet-practice/lastCalibrationTimestamp :companion-valet-practice/isOperational :companion-valet-practice/engagementId])
+    (:invariant "A ConsentRecord with isGranted set to false must block all associated robot operations and data processing for the linked ValetServiceEngage")
+    (:meaning "Consent management invariant"))
+
+  (class :companion-valet-practice/GovernorGateDecision
+    (:extends [:kotoba/Resource])
+    (:implements [:companion-valet-practice/DomainGovernedArtifact])
+    (:primary-key :companion-valet-practice/decisionId)
+    (:required [:companion-valet-practice/decisionId :companion-valet-practice/actionClassification :companion-valet-practice/gateOutcome :companion-valet-practice/humanSignOffRequired :companion-valet-practice/decisionTimestamp :companion-valet-practice/taskLogId])
+    (:invariant "AuditLedgerEntry records with isImmutable set to true must never be modified or deleted after creation.")
+    (:meaning "Audit trail invariant"))
+
+  (class :companion-valet-practice/ConsentRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:companion-valet-practice/DomainGovernedArtifact])
+    (:primary-key :companion-valet-practice/consentId)
+    (:required [:companion-valet-practice/consentId :companion-valet-practice/consentType :companion-valet-practice/grantedTimestamp :companion-valet-practice/revokedTimestamp :companion-valet-practice/isGranted :companion-valet-practice/engagementId])
+    (:invariant "A MobilitySupportRobot with isOperational set to false must not have any new ErrandTaskLog entries created against it.")
+    (:meaning "Robot safety invariant"))
+
+  (class :companion-valet-practice/ErrandTaskLog
+    (:extends [:kotoba/Resource])
+    (:implements [:companion-valet-practice/DomainGovernedArtifact])
+    (:primary-key :companion-valet-practice/taskLogId)
+    (:required [:companion-valet-practice/taskLogId :companion-valet-practice/taskDescription :companion-valet-practice/durationMinutes :companion-valet-practice/completionTimestamp :companion-valet-practice/isCompleted :companion-valet-practice/robotId])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A log entry recording a specific errand or supply-setup task performed by the mobility-support robot."))
+
+  (class :companion-valet-practice/AuditLedgerEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:companion-valet-practice/DomainGovernedArtifact])
+    (:primary-key :companion-valet-practice/ledgerEntryId)
+    (:required [:companion-valet-practice/ledgerEntryId :companion-valet-practice/eventType :companion-valet-practice/actorIdentifier :companion-valet-practice/eventTimestamp :companion-valet-practice/isImmutable :companion-valet-practice/decisionId])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "An immutable entry in the practice's audit ledger recording governance events, actions, and decisions."))
+
+  (relation :companion-valet-practice/engagementRobotAssignment
+    (:from :companion-valet-practice/ValetServiceEngagement)
+    (:to :companion-valet-practice/MobilitySupportRobot)
+    (:foreign-key :companion-valet-practice/engagementId))
+
+  (relation :companion-valet-practice/engagementConsentRecord
+    (:from :companion-valet-practice/ValetServiceEngagement)
+    (:to :companion-valet-practice/ConsentRecord)
+    (:foreign-key :companion-valet-practice/engagementId))
+
+  (relation :companion-valet-practice/robotTaskLog
+    (:from :companion-valet-practice/MobilitySupportRobot)
+    (:to :companion-valet-practice/ErrandTaskLog)
+    (:foreign-key :companion-valet-practice/robotId))
+
+  (relation :companion-valet-practice/governorDecisionAudit
+    (:from :companion-valet-practice/GovernorGateDecision)
+    (:to :companion-valet-practice/AuditLedgerEntry)
+    (:foreign-key :companion-valet-practice/decisionId))
+
+  (relation :companion-valet-practice/taskLogGovernorReview
+    (:from :companion-valet-practice/ErrandTaskLog)
+    (:to :companion-valet-practice/GovernorGateDecision)
+    (:foreign-key :companion-valet-practice/taskLogId))
+
+  (action :companion-valet-practice/propose-errand-task
+    (:target :companion-valet-practice/ErrandTaskLog)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a new errand task log entry proposed by the actor for governor review before robot execution."))
+
+  (action :companion-valet-practice/gate-action-decision
+    (:target :companion-valet-practice/GovernorGateDecision)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Records a governor gate decision on a proposed action, enforcing that high and safety-critical actions require human sign-off."))
+
+  (action :companion-valet-practice/revoke-consent
+    (:target :companion-valet-practice/ConsentRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Revokes an active consent record, halting associated robot operations or data processing for the affected engagement."))
+
+  (action :companion-valet-practice/log-audit-event
+    (:target :companion-valet-practice/AuditLedgerEntry)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Appends an immutable entry to the audit ledger recording a governance event such as action execution or consent change."))
+
+  (action :companion-valet-practice/assign-robot-engagement
+    (:target :companion-valet-practice/ValetServiceEngagement)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Links a mobility-support robot to a service engagement, making the robot available for tasks within that engagement's scope."))
+
+)

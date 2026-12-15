@@ -1,0 +1,86 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isco-516-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCloudItonamiIsco5162",
+  "ontologySha256": "3d25592d6357bb290682a60b1e9612d11063d1d8966e343926ad9f9efb9d5035",
+  "ontologyMetadataSha256": "6e4f143636e319bbb0188fb7c1caf1466bf8671e0e1b15919e7afe6c79489d02",
+  "sdkTreeSha256": "3174a669f8a652a41d376bdb5a1df5dc214b76eaaaa9dd3b0c19d1a7c462fe0f",
+  "fileCount": 19,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "6f2530f9396559569af8ea9f57b7fb54eb35205ce0420a6464643d4d4c3cf422"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "ae78bf3fb3bd1dc80e623d1104fe7e019a0ec1939f2384c7dea05ac264b417f9"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "dac9be5b6178687d95c7db957df3c3550576b9a23dae2ed6a9771b1e085fe5ca"
+    },
+    {
+      "path": "sdk/ontology/actions/assignRobotEngagement.ts",
+      "sha256": "3f239b5d22d40cfc199b22cf59605600f92079e94dbd7828b5b0bf4466a60bda"
+    },
+    {
+      "path": "sdk/ontology/actions/gateActionDecision.ts",
+      "sha256": "f7d7bcb7d7aaa596ffe9079ab95df6850cac471ad396cf8e3c32b8d0c970ab1f"
+    },
+    {
+      "path": "sdk/ontology/actions/logAuditEvent.ts",
+      "sha256": "d88805bdbc21ec7081a2c29c7246a348e078eb48f75526d34c0e86a67f546c01"
+    },
+    {
+      "path": "sdk/ontology/actions/proposeErrandTask.ts",
+      "sha256": "3e15f3ea052fe65c4d026ba92792ecb11d107e18d868ac1e2eecdd0fa85f6113"
+    },
+    {
+      "path": "sdk/ontology/actions/revokeConsent.ts",
+      "sha256": "057d9a22a87d57903dfbff08d9d2a1222aa891e19a97f678707c2183e819cdb3"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "18beb54eeac9701e580741f21ea239bf7ff4c39d00b33c2e7e96545708bc8136"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "cc7c34cdf25815d9b5f9d621dea83fe8c1c4d81ad86e3e2ecbd46711ef4d28f4"
+    },
+    {
+      "path": "sdk/ontology/objects/AuditLedgerEntry.ts",
+      "sha256": "ffccaa7eb2ddd07f0d587ac81d3f302bced2c193cbade4400554d1bb3f8f813e"
+    },
+    {
+      "path": "sdk/ontology/objects/ConsentRecord.ts",
+      "sha256": "4de660b399fe0a281134ca492817453cb52ae8c9acfcb845bc5086eaa2e25307"
+    },
+    {
+      "path": "sdk/ontology/objects/ErrandTaskLog.ts",
+      "sha256": "bd882691e1001f06fe52de7b76966705e578ec606b31539fab561c6664ffea3c"
+    },
+    {
+      "path": "sdk/ontology/objects/GovernorGateDecision.ts",
+      "sha256": "4c8eeb5b6efa0bc8e1762c7b42b7442078c9298ef8c4721cc6ff255fa0a4e40f"
+    },
+    {
+      "path": "sdk/ontology/objects/MobilitySupportRobot.ts",
+      "sha256": "3b32e691e846b78deedc5243af887b2a666aa3e0c5eb174dab904800fa6a1bd5"
+    },
+    {
+      "path": "sdk/ontology/objects/ValetServiceEngagement.ts",
+      "sha256": "a78413c0acf457b121663aea0395f42b87fc4f373d6125a714be4980ff4b71c6"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
