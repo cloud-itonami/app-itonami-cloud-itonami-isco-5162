@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ValetServiceEngagement } from './ValetServiceEngagement.js';
+import type { Isco5162ConceptNode } from './Isco5162ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,38 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace ConsentRecord {
+export namespace Isco5162CrosswalkEdge {
   export type PropertyKeys =
-    | 'consentId'
-    | 'consentType'
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
-    | 'engagementId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'grantedTimestamp'
-    | 'isGranted'
-    | 'revokedTimestamp'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly engagements: $SingleLinkAccessor<ValetServiceEngagement>;
+    readonly sourceConcept: $SingleLinkAccessor<Isco5162ConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ConsentId'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly consentId: $PropType['string'];
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ConsentType'
+     *   display name: 'ConceptNodeId'
      */
-    readonly consentType: $PropType['string'] | undefined;
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -56,15 +58,15 @@ export namespace ConsentRecord {
     /**
      *   property status: active
      *
-     *   display name: 'EgressPermitted'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly egressPermitted: $PropType['boolean'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'EngagementId'
+     *   display name: 'EgressPermitted'
      */
-    readonly engagementId: $PropType['string'] | undefined;
+    readonly egressPermitted: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -80,21 +82,33 @@ export namespace ConsentRecord {
     /**
      *   property status: active
      *
-     *   display name: 'GrantedTimestamp'
+     *   display name: 'MappingRelation'
      */
-    readonly grantedTimestamp: $PropType['timestamp'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IsGranted'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isGranted: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RevokedTimestamp'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly revokedTimestamp: $PropType['timestamp'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetConceptCode'
+     */
+    readonly targetConceptCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetSchemeCode'
+     */
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -110,35 +124,35 @@ export namespace ConsentRecord {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<ConsentRecord, ConsentRecord.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco5162CrosswalkEdge, Isco5162CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ConsentRecord.Props = keyof ConsentRecord.Props,
-  > = $Osdk.Instance<ConsentRecord, OPTIONS, K>;
+    K extends keyof Isco5162CrosswalkEdge.Props = keyof Isco5162CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isco5162CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ConsentRecord.Props = keyof ConsentRecord.Props,
+    K extends keyof Isco5162CrosswalkEdge.Props = keyof Isco5162CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface ConsentRecord extends $ObjectTypeDefinition {
+export interface Isco5162CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'ConsentRecord';
-  primaryKeyApiName: 'consentId';
+  apiName: 'Isco5162CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: ConsentRecord.ObjectSet;
-    props: ConsentRecord.Props;
-    linksType: ConsentRecord.Links;
-    strictProps: ConsentRecord.StrictProps;
-    requiredProps: 'consentId';
-    apiName: 'ConsentRecord';
-    description: 'A consent record maintained by the practice for data handling, robot operation, and service terms.';
-    displayName: 'Consent Record';
+    objectSet: Isco5162CrosswalkEdge.ObjectSet;
+    props: Isco5162CrosswalkEdge.Props;
+    linksType: Isco5162CrosswalkEdge.Links;
+    strictProps: Isco5162CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isco5162CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISCO-5162 concepts to external registries.';
+    displayName: 'ISCO-5162 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,30 +160,30 @@ export interface ConsentRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      engagements: $ObjectMetadata.Link<ValetServiceEngagement, false>;
+      sourceConcept: $ObjectMetadata.Link<Isco5162ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'consentId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'ConsentId'
+       *   display name: 'CanonicalTargetId'
        */
-      consentId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ConsentType'
+       *   display name: 'ConceptNodeId'
        */
-      consentType: $PropertyDef<'string', 'nullable', 'single'>;
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -179,15 +193,15 @@ export interface ConsentRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EgressPermitted'
+       *   display name: 'CrosswalkEdgeId'
        */
-      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'EngagementId'
+       *   display name: 'EgressPermitted'
        */
-      engagementId: $PropertyDef<'string', 'nullable', 'single'>;
+      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -203,21 +217,33 @@ export interface ConsentRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'GrantedTimestamp'
+       *   display name: 'MappingRelation'
        */
-      grantedTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsGranted'
+       *   display name: 'OntologyVerificationState'
        */
-      isGranted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RevokedTimestamp'
+       *   display name: 'RepositoryAnchorId'
        */
-      revokedTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetConceptCode'
+       */
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetSchemeCode'
+       */
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -231,21 +257,21 @@ export interface ConsentRecord extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.ConsentRecord';
+    rid: 'ri.Isco5162CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'consentId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const ConsentRecord = {
+export const Isco5162CrosswalkEdge = {
   type: 'object',
-  apiName: 'ConsentRecord',
+  apiName: 'Isco5162CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'consentId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.ConsentRecord',
+    rid: 'ri.Isco5162CrosswalkEdge',
   },
-} satisfies ConsentRecord & { internalDoNotUseMetadata: { rid: string } } as ConsentRecord;
+} satisfies Isco5162CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isco5162CrosswalkEdge;
